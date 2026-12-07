@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d16">
+<title>Minecraft FPS Booster</title>
+<style>
+:root{color-scheme:dark;--bg:#080d16;--panel:#101a2a;--line:#243650;--green:#55f2a1;--muted:#9aabc1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#18304a 0,var(--bg) 58%);font:16px system-ui, sans-serif;color:#eef5ff;display:grid;place-items:center;padding:22px}
+main{width:min(680px,100%);background:#0d1522;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,42px);box-shadow:0 24px 90px #0009}
+.logo{font-size:13px;letter-spacing:.18em;color:var(--green);font-weight:800}.pill{display:inline-block;border:1px solid #285a48;color:var(--green);border-radius:99px;padding:5px 10px;font-size:12px;margin-top:18px}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.05;margin:18px 0 12px}p{color:var(--muted);line-height:1.6}.meter{height:10px;background:#1b2a3d;border-radius:99px;overflow:hidden;margin:20px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#36c982,#b5ff75);transition:width .25s}
+button{border:0;border-radius:12px;background:var(--green);color:#062014;font-weight:800;font-size:16px;padding:14px 20px;cursor:pointer}button:focus-visible{outline:3px solid white;outline-offset:3px}.secondary{background:#243650;color:#eef5ff;margin-left:8px}
+#log{background:#060b12;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:150px;font:13px/1.7 ui-monospace,monospace;color:#9fffc5;white-space:pre-wrap;margin:18px 0}
+#reveal{display:none;text-align:center;padding:20px 0}#reveal h2{font-size:clamp(32px,8vw,54px);color:var(--green);margin:8px 0}.tiny{font-size:12px;color:#72849a;margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <section id="app">
+    <div class="logo">◆ BLOCKBOOST LABS</div>
+    <div class="pill">MINECRAFT PERFORMANCE TOOL · SIMULATION</div>
+    <h1>FPS Booster<br><span style="color:var(--green)">v4.2</span></h1>
+    <p>Run a pretend optimization scan with dramatic terminal effects. This page does not change your device, Minecraft, or files.</p>
+    <button id="start">Start optimization</button>
+    <div class="meter" aria-label="Progress"><div class="fill" id="fill"></div></div>
+    <div id="status" aria-live="polite">Status: Ready</div>
+    <pre id="log" aria-live="polite">[BOOST] Waiting for user…</pre>
+    <p class="tiny">Browser-only entertainment. No downloads, permissions, tracking, or device changes.</p>
+  </section>
+  <section id="reveal" aria-live="polite">
+    <div class="logo">◆ BLOCKBOOST LABS</div>
+    <h2>GOTCHA! 😂</h2>
+    <p>Your device is completely fine. This was just a harmless prank page.</p>
+    <button id="again">Run it again</button>
+  </section>
+</main>
+<script>
+const start=document.querySelector('#start'),again=document.querySelector('#again'),fill=document.querySelector('#fill'),status=document.querySelector('#status'),log=document.querySelector('#log');
+const lines=['Initializing totally-real booster…','Checking imaginary Minecraft pixels…','Optimizing block-rendering vibes…','Recalculating creeper geometry…','Boosting FPS by 9000% (trust me)…','Applying absolutely nothing to your device…'];
+let running=false;
+function reset(){document.querySelector('#app').style.display='block';document.querySelector('#reveal').style.display='none';fill.style.width='0%';status.textContent='Status: Ready';log.textContent='[BOOST] Waiting for user…';start.disabled=false;running=false}
+start.addEventListener('click',()=>{if(running)return;running=true;start.disabled=true;let i=0;log.textContent='';status.textContent='Status: Scanning (for fun)…';const timer=setInterval(()=>{log.textContent+='[OK] '+lines[i]+'\n';i++;fill.style.width=(i/lines.length*100)+'%';if(i===lines.length){clearInterval(timer);status.textContent='Status: Complete';setTimeout(()=>{document.querySelector('#app').style.display='none';document.querySelector('#reveal').style.display='block'},700)}},850)});
+again.addEventListener('click',reset);
+</script>
+</body>
+</html>
